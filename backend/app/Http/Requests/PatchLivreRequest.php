@@ -7,12 +7,10 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class PatchLivreRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+   
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +21,10 @@ class PatchLivreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'titre'    => 'sometimes|required|string|max:255',
+            'auteur'   => 'sometimes|required|string|max:150',
+            'prix'     => 'sometimes|required|numeric|min:0',
+            'quantite' => 'sometimes|required|integer|min:0',
         ];
     }
 }

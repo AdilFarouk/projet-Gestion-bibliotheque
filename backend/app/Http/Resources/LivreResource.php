@@ -14,6 +14,14 @@ class LivreResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id'         => $this->id,
+            'titre'      => $this->titre,
+            'auteur'     => $this->auteur,
+            'prix'       => (float) $this->prix,
+            'quantite'   => (int) $this->quantite,
+            'created_at' => $this->created_at?->toISOString(),
+            'updated_at' => $this->updated_at?->toISOString(),
+        ];
     }
 }
